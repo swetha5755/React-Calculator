@@ -6,9 +6,7 @@ A clean, responsive calculator built with React and Vite. It handles the everyda
 
 > Add your own screenshots here after running the app.
 
-| Desktop | Mobile |
-| ------- | ------ |
-| ![Desktop screenshot placeholder](./screenshots/desktop.png) | ![Mobile screenshot placeholder](./screenshots/mobile.png) |
+<img width="683" height="827" alt="image" src="https://github.com/user-attachments/assets/a9bc9f0a-9c36-4f15-8757-edf02f51c854" />
 
 ## Features
 
