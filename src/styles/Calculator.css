@@ -1,0 +1,119 @@
+/* Calculator body, display and keys. Colors are tokens on .calculator so they are easy to retheme. */
+
+.calculator {
+  --body: #2c2f33;
+  --lcd: #bcc8a8;
+  --lcd-ink: #1e281a;
+
+  width: min(100%, 23rem);
+  padding: 1rem;
+  border-radius: 1.75rem;
+  background: var(--body);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 2px 0 #1b1d20,
+    0 30px 40px -26px rgba(20, 25, 22, 0.6);
+}
+
+/* ---------- Display ---------- */
+
+.display {
+  min-height: 6.5rem;
+  margin-bottom: 1rem;
+  padding: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 0.25rem;
+  border-radius: 0.875rem;
+  background: var(--lcd);
+  color: var(--lcd-ink);
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.28);
+  font-family: 'DM Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  overflow: hidden;
+}
+
+.display__expression {
+  width: 100%;
+  min-height: 1.4em; /* keeps the height steady when the line is empty */
+  margin: 0;
+  font-size: 0.95rem;
+  text-align: right;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  opacity: 0.7;
+}
+
+.display__value {
+  margin: 0;
+  line-height: 1.15;
+  font-weight: 500;
+  white-space: nowrap;
+  text-align: right;
+}
+
+.display__value--lg { font-size: 2.5rem; }
+.display__value--md { font-size: 1.95rem; }
+.display__value--sm { font-size: 1.45rem; }
+.display__value--xs { font-size: 1.3rem; }
+.display__value--error { font-size: 1.1rem; }
+
+/* ---------- Keypad ---------- */
+
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.65rem;
+}
+
+.key {
+  --k-bg: #e8e8e3;
+  --k-edge: #a9a9a1;
+  --k-ink: #1f2124;
+
+  height: 3.6rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.9rem;
+  background: var(--k-bg);
+  color: var(--k-ink);
+  box-shadow: 0 4px 0 var(--k-edge);
+  font: 600 1.3rem/1 'Archivo', system-ui, sans-serif;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 80ms ease, box-shadow 80ms ease, filter 120ms ease;
+}
+
+.key--wide { grid-column: span 2; }
+
+.key--function { --k-bg: #767b80; --k-edge: #4f5357; --k-ink: #f4f4f1; font-size: 1.05rem; }
+.key--operator { --k-bg: #4e8b5d; --k-edge: #33603f; --k-ink: #ffffff; font-size: 1.5rem; }
+.key--equals   { --k-bg: #f1c232; --k-edge: #b08d14; --k-ink: #2b2410; font-size: 1.5rem; }
+.key--danger   { --k-bg: #dd6a3c; --k-edge: #a04a25; --k-ink: #ffffff; font-size: 1.05rem; }
+
+.key:hover { filter: brightness(1.06); }
+
+/* Pressed: by mouse, touch, or the keyboard flash from Calculator.jsx */
+.key:active,
+.key.is-active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--k-edge);
+}
+
+.key:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 2px;
+}
+
+@media (max-width: 360px) {
+  .calculator { padding: 0.75rem; }
+  .keypad { gap: 0.5rem; }
+  .key { height: 3.25rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .key { transition: none; }
+}
